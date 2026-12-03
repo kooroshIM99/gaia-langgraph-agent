@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaia-langgraph-agent"
+version = "0.1.0"
+description = "A tool-using LangGraph agent for the Hugging Face Agents Course final challenge"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff.lint]
+# Tool and graph boundaries intentionally convert arbitrary provider/library
+# failures into structured errors so one question cannot crash the full batch.
+ignore = ["BLE001", "TRY004"]
